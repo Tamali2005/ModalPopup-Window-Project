@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ModalCraft — Project 3</title>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Patrick+Hand<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Caveat:wght@400;600;700&display=swap" rel="stylesheet"/>display=swap" rel="stylesheet"/>
+   <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">ModalCraft ✦</div>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#demo">Demo</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <button class="nav-cta" onclick="openModal('contact')">Get Started →</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-badge"><span></span> Project 3 · Modal / Popup Window</div>
+  <h1>Beautiful Modals<br><span class="grad">Crafted with Care</span></h1>
+  <p>Smooth animations, clean overlays, and pixel-perfect UI patterns. Every interaction designed to delight.</p>
+  <div class="hero-actions">
+    <button class="btn-primary" onclick="openModal('contact')">Open Demo Modal ✦</button>
+    <button class="btn-outline" onclick="document.getElementById('demo').scrollIntoView({behavior:'smooth'})">See All Modals</button>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+  <div class="section-label">What's Inside</div>
+  <h2 class="section-title reveal">Everything You Need</h2>
+  <p class="section-sub reveal">All the key modal features implemented with polish and precision.</p>
+  <div class="features-grid">
+    <div class="feature-card reveal">
+      <div class="feature-icon" style="background:rgba(124,92,252,0.15);">🎨</div>
+      <h3>Overlay Background</h3>
+      <p>Dark blurred overlay that locks focus on the modal. Click outside to close gracefully.</p>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon" style="background:rgba(252,92,125,0.15);">⚡</div>
+      <h3>CSS Animations</h3>
+      <p>Spring-based entry with scale + translate. Smooth fade-out on close using CSS transitions.</p>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon" style="background:rgba(86,204,242,0.15);">📝</div>
+      <h3>Forms Inside Modals</h3>
+      <p>Fully-functional form fields with focus states, validation feedback, and submit handling.</p>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon" style="background:rgba(247,151,30,0.15);">🔑</div>
+      <h3>JS Open/Close Logic</h3>
+      <p>Clean JavaScript with keyboard (ESC key), overlay click, and button-based dismiss.</p>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon" style="background:rgba(17,153,142,0.15);">🔔</div>
+      <h3>Toast Notifications</h3>
+      <p>Animated toast messages that pop in after form submission to give feedback.</p>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon" style="background:rgba(238,9,121,0.15);">📱</div>
+      <h3>Fully Responsive</h3>
+      <p>Adapts beautifully across all screen sizes. Mobile-friendly layout and interactions.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO SECTION -->
+<section class="demo-section" id="demo">
+  <div class="section-label">Live Demo</div>
+  <h2 class="section-title reveal">Try All 8 Modal Types</h2>
+  <p class="section-sub reveal">Click any button to trigger a different modal experience.</p>
+  <div class="demo-grid">
+    <button class="demo-btn db1" onclick="openModal('contact')">
+      <span class="icon">📬</span> Contact Form
+    </button>
+    <button class="demo-btn db2" onclick="openModal('alert')">
+      <span class="icon">⚠️</span> Alert Modal
+    </button>
+    <button class="demo-btn db3" onclick="openModal('info')">
+      <span class="icon">ℹ️</span> Info Modal
+    </button>
+    <button class="demo-btn db4" onclick="openModal('signup')">
+      <span class="icon">🚀</span> Sign Up
+    </button>
+    <button class="demo-btn db5" onclick="openModal('success')">
+      <span class="icon">✅</span> Success
+    </button>
+    <button class="demo-btn db6" onclick="openModal('confirm')">
+      <span class="icon">🗑️</span> Confirm Delete
+    </button>
+    <button class="demo-btn" style="background:linear-gradient(135deg,#a18cd1,#fbc2eb);color:#1a0030;box-shadow:0 8px 30px rgba(161,140,209,0.3);" onclick="openModal('gallery')">
+      <span class="icon">🖼️</span> Image Gallery
+    </button>
+    <button class="demo-btn" style="background:linear-gradient(135deg,#1a1a2e,#16213e);color:#e0e0ff;border:1px solid rgba(124,92,252,0.4);box-shadow:0 8px 30px rgba(0,0,0,0.4);" onclick="openModal('cookie')">
+      <span class="icon">🍪</span> Cookie Consent
+    </button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="about">
+  <p>Built with ❤️ using <span>HTML · CSS · JavaScript</span></p>
+</footer>
+
+<!-- ══════════════ MODALS ══════════════ -->
+
+<!-- 1. CONTACT FORM MODAL -->
+<div class="overlay" id="overlay-contact" onclick="handleOverlayClick(event,'contact')">
+  <div class="modal" id="modal-contact">
+    <div class="modal-accent-bar"></div>
+    <div class="modal-header">
+      <div class="modal-header-info">
+        <span class="modal-tag">✦ Contact Us</span>
+        <h2 class="modal-title">Send a Message</h2>
+      </div>
+      <button class="modal-close" onclick="closeModal('contact')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="John" />
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Doe" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="john@example.com" />
+      </div>
+      <div class="form-group">
+        <label>Subject</label>
+        <select>
+          <option value="">Select a topic</option>
+          <option>General Inquiry</option>
+          <option>Technical Support</option>
+          <option>Partnership</option>
+          <option>Feedback</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Write your message here..."></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-modal-cancel" onclick="closeModal('contact')">Cancel</button>
+        <button class="btn-modal-submit" onclick="handleSubmit('contact')">Send Message ✦</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 2. ALERT MODAL -->
+<div class="overlay" id="overlay-alert" onclick="handleOverlayClick(event,'alert')">
+  <div class="modal" id="modal-alert">
+    <div class="modal-accent-bar" style="background:linear-gradient(90deg,#fc5c7d,#ff8c00);"></div>
+    <div class="modal-header">
+      <div class="modal-header-info">
+        <span class="modal-tag" style="color:#fc5c7d;">⚠️ Warning</span>
+        <h2 class="modal-title">Session Expiring</h2>
+      </div>
+      <button class="modal-close" onclick="closeModal('alert')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-message-icon" style="background:rgba(252,92,125,0.12);margin:0 0 16px;">⏳</div>
+      <p class="modal-message-text">Your session will expire in <strong style="color:#fc5c7d;">5 minutes</strong> due to inactivity. Would you like to extend your session or log out?</p>
+      <div class="progress-wrap">
+        <div class="progress-bar" id="alert-progress" style="background:linear-gradient(90deg,#fc5c7d,#ff8c00);"></div>
+      </div>
+      <p style="font-size:0.78rem;color:var(--muted);text-align:center;margin-bottom:20px;">Session time remaining</p>
+      <div class="modal-footer" style="justify-content:center;">
+        <button class="btn-modal-cancel" onclick="closeModal('alert')">Log Out</button>
+        <button class="btn-modal-submit" style="background:linear-gradient(135deg,#fc5c7d,#ff8c00);" onclick="handleSubmit('alert')">Extend Session</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 3. INFO MODAL -->
+<div class="overlay" id="overlay-info" onclick="handleOverlayClick(event,'info')">
+  <div class="modal" id="modal-info">
+    <div class="modal-accent-bar" style="background:linear-gradient(90deg,#56ccf2,#2f80ed);"></div>
+    <div class="modal-header">
+      <div class="modal-header-info">
+        <span class="modal-tag" style="color:#56ccf2;">📖 How It Works</span>
+        <h2 class="modal-title">Modal Features</h2>
+      </div>
+      <button class="modal-close" onclick="closeModal('info')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="step-list">
+        <div class="step-item">
+          <div class="step-num" style="background:linear-gradient(135deg,#56ccf2,#2f80ed);">1</div>
+          <div class="step-content">
+            <h4>Button Trigger</h4>
+            <p>A button click sets the overlay to active and triggers CSS transition animations.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num" style="background:linear-gradient(135deg,#56ccf2,#2f80ed);">2</div>
+          <div class="step-content">
+            <h4>Overlay Appears</h4>
+            <p>A blurred dark backdrop fades in, focusing the user's attention on the modal.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num" style="background:linear-gradient(135deg,#56ccf2,#2f80ed);">3</div>
+          <div class="step-content">
+            <h4>Spring Animation</h4>
+            <p>The modal scales in using cubic-bezier spring physics for a natural feel.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num" style="background:linear-gradient(135deg,#56ccf2,#2f80ed);">4</div>
+          <div class="step-content">
+            <h4>Multiple Close Options</h4>
+            <p>Close via ✕ button, overlay click, ESC key, or action buttons inside.</p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer" style="justify-content:center;">
+        <button class="btn-modal-submit" style="background:linear-gradient(135deg,#56ccf2,#2f80ed);" onclick="closeModal('info')">Got It!</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 4. SIGN UP MODAL -->
+<div class="overlay" id="overlay-signup" onclick="handleOverlayClick(event,'signup')">
+  <div class="modal" id="modal-signup">
+    <div class="modal-accent-bar" style="background:linear-gradient(90deg,#f7971e,#ffd200);"></div>
+    <div class="modal-header">
+      <div class="modal-header-info">
+        <span class="modal-tag" style="color:#f7971e;">🚀 Join Us</span>
+        <h2 class="modal-title">Create Account</h2>
+      </div>
+      <button class="modal-close" onclick="closeModal('signup')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" placeholder="@cooluser" />
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="you@email.com" />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" placeholder="••••••••" />
+        </div>
+        <div class="form-group">
+          <label>Confirm</label>
+          <input type="password" placeholder="••••••••" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-modal-cancel" onclick="closeModal('signup')">Cancel</button>
+        <button class="btn-modal-submit" style="background:linear-gradient(135deg,#f7971e,#ffd200);color:#1a1400;" onclick="handleSubmit('signup')">Create Account 🚀</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 5. SUCCESS MODAL -->
+<div class="overlay" id="overlay-success" onclick="handleOverlayClick(event,'success')">
+  <div class="modal" id="modal-success">
+    <div class="modal-accent-bar" style="background:linear-gradient(90deg,#11998e,#38ef7d);"></div>
+    <div class="modal-header" style="justify-content:flex-end;">
+      <button class="modal-close" onclick="closeModal('success')">✕</button>
+    </div>
+    <div class="modal-body" style="text-align:center;">
+      <div class="modal-message-icon" style="background:rgba(56,239,125,0.12);">🎉</div>
+      <h2 class="modal-message-title">Payment Successful!</h2>
+      <p class="modal-message-text">Your order has been confirmed and is being processed. A confirmation email has been sent to your inbox.</p>
+      <div class="step-item" style="text-align:left;margin-bottom:24px;">
+        <div class="step-num" style="background:linear-gradient(135deg,#11998e,#38ef7d);">✓</div>
+        <div class="step-content">
+          <h4>Order #ORD-28472</h4>
+          <p>Expected delivery: 3–5 business days</p>
+        </div>
+      </div>
+      <div class="modal-footer" style="justify-content:center;">
+        <button class="btn-modal-submit" style="background:linear-gradient(135deg,#11998e,#38ef7d);color:#001a0d;" onclick="closeModal('success')">Awesome, Thanks! ✦</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 6. CONFIRM DELETE MODAL -->
+<div class="overlay" id="overlay-confirm" onclick="handleOverlayClick(event,'confirm')">
+  <div class="modal" id="modal-confirm">
+    <div class="modal-accent-bar" style="background:linear-gradient(90deg,#ee0979,#ff6a00);"></div>
+    <div class="modal-header" style="justify-content:flex-end;">
+      <button class="modal-close" onclick="closeModal('confirm')">✕</button>
+    </div>
+    <div class="modal-body" style="text-align:center;">
+      <div class="modal-message-icon" style="background:rgba(238,9,121,0.12);">🗑️</div>
+      <h2 class="modal-message-title">Delete Project?</h2>
+      <p class="modal-message-text">This action <strong style="color:#ee0979;">cannot be undone</strong>. All data, files, and settings associated with <strong>"Project Alpha"</strong> will be permanently deleted.</p>
+      <div class="modal-footer" style="justify-content:center;">
+        <button class="btn-modal-cancel" onclick="closeModal('confirm')">Keep It</button>
+        <button class="btn-modal-submit" style="background:linear-gradient(135deg,#ee0979,#ff6a00);" onclick="handleSubmit('confirm')">Yes, Delete It</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 7. IMAGE GALLERY MODAL -->
+<div class="overlay" id="overlay-gallery" onclick="handleOverlayClick(event,'gallery')">
+  <div class="modal" id="modal-gallery">
+    <div class="modal-accent-bar" style="background:linear-gradient(90deg,#a18cd1,#fbc2eb,#a18cd1);"></div>
+    <div class="modal-header">
+      <div class="modal-header-info">
+        <span class="modal-tag" style="color:#c084fc;">🖼️ Preview</span>
+        <h2 class="modal-title">Image Gallery</h2>
+      </div>
+      <button class="modal-close" onclick="closeModal('gallery')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="gallery-preview" id="galleryPreview">🌸</div>
+      <p class="gallery-preview-label" id="galleryLabel">Cherry Blossoms — Spring Collection</p>
+      <div class="gallery-nav">
+        <button class="gallery-nav-btn" onclick="galleryNav(-1)">←</button>
+        <span class="gallery-counter" id="galleryCounter">1 / 6</span>
+        <button class="gallery-nav-btn" onclick="galleryNav(1)">→</button>
+      </div>
+      <div class="gallery-grid" id="galleryGrid">
+        <div class="gallery-thumb active" onclick="selectGallery(0)">🌸</div>
+        <div class="gallery-thumb" onclick="selectGallery(1)">🌊</div>
+        <div class="gallery-thumb" onclick="selectGallery(2)">🏔️</div>
+        <div class="gallery-thumb" onclick="selectGallery(3)">🌅</div>
+        <div class="gallery-thumb" onclick="selectGallery(4)">🌿</div>
+        <div class="gallery-thumb" onclick="selectGallery(5)">🌌</div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-modal-cancel" onclick="closeModal('gallery')">Close</button>
+        <button class="btn-modal-submit" style="background:linear-gradient(135deg,#a18cd1,#fbc2eb);color:#1a0030;" onclick="handleSubmit('gallery')">Download ↓</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 8. COOKIE CONSENT MODAL -->
+<div class="overlay" id="overlay-cookie" onclick="handleOverlayClick(event,'cookie')">
+  <div class="modal" id="modal-cookie">
+    <div class="modal-accent-bar" style="background:linear-gradient(90deg,#7c5cfc,#56ccf2);"></div>
+    <div class="modal-header">
+      <div class="modal-header-info">
+        <span class="modal-tag" style="color:#56ccf2;">🍪 Privacy</span>
+        <h2 class="modal-title">Cookie Preferences</h2>
+      </div>
+      <button class="modal-close" onclick="closeModal('cookie')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="color:var(--muted);font-size:0.9rem;line-height:1.7;margin-bottom:20px;">We use cookies to enhance your experience, analyze traffic, and personalize content. Manage your preferences below.</p>
+      <div class="cookie-options">
+        <div class="cookie-option">
+          <div class="cookie-option-info">
+            <strong>Essential Cookies</strong>
+            <span>Required for the site to function properly</span>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" checked disabled />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="cookie-option">
+          <div class="cookie-option-info">
+            <strong>Analytics Cookies</strong>
+            <span>Help us understand how visitors interact</span>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="cookieAnalytics" checked />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="cookie-option">
+          <div class="cookie-option-info">
+            <strong>Marketing Cookies</strong>
+            <span>Used to personalize ads and content</span>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="cookieMarketing" />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="cookie-option">
+          <div class="cookie-option-info">
+            <strong>Preference Cookies</strong>
+            <span>Remember your settings and choices</span>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="cookiePref" checked />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-modal-cancel" onclick="closeModal('cookie')">Reject All</button>
+        <button class="btn-modal-submit" style="background:linear-gradient(135deg,#7c5cfc,#56ccf2);" onclick="handleSubmit('cookie')">Save Preferences ✦</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
